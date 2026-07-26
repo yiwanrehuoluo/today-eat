@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <title>今天吃什么 · 双人点菜工作台</title>
+  <meta name="description" content="一端点菜，一端看做法。两人联网互动的做菜协作工作台。" />
+  <meta name="theme-color" content="#ff6b35" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="今天吃什么" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- 顶部状态条 -->
+  <div id="appbar" class="appbar hidden">
+    <div class="appbar-left">
+      <span class="logo">🍳</span>
+      <span class="appbar-title">今天吃什么</span>
+    </div>
+    <div class="appbar-right">
+      <span id="connDot" class="dot" title="连接状态"></span>
+      <span id="peerStatus" class="peer">对方离线</span>
+    </div>
+  </div>
+
+  <!-- 欢迎 / 角色选择 -->
+  <section id="screen-welcome" class="screen">
+    <div class="welcome">
+      <div class="hero">
+        <div class="hero-emoji">🍽️</div>
+        <h1>今天吃什么</h1>
+        <p class="sub">一端点菜，一端看做法<br/>两个人联网一起做顿好饭</p>
+      </div>
+
+      <div class="role-cards">
+        <button class="role-card orderer" id="btnOrderer">
+          <div class="rc-emoji">🧑‍🍳</div>
+          <div class="rc-title">我是点菜的</div>
+          <div class="rc-desc">搜罗上百道菜，挑今天想吃的</div>
+          <div class="rc-go">创建房间 →</div>
+        </button>
+        <button class="role-card cook" id="btnCook">
+          <div class="rc-emoji">👩‍🍳</div>
+          <div class="rc-title">我是做饭的</div>
+          <div class="rc-desc">收到菜单，点开看每道菜的做法</div>
+          <div class="rc-go">输入房间码 →</div>
+        </button>
+      </div>
+
+      <div id="joinBox" class="join-box hidden">
+        <label>输入对方发给你的房间码</label>
+        <div class="join-input">
+          <input id="joinCode" type="text" maxlength="5" placeholder="如 A3K9M" autocapitalize="characters" />
+          <button id="btnJoin" class="btn-primary">加入</button>
+        </div>
+        <div id="joinErr" class="err"></div>
+      </div>
+      <p class="hint">提示：两端需联网。点菜者创建房间后会得到房间码/二维码，发给做饭者即可。</p>
+    </div>
+  </section>
+
+  <!-- 房间主界面 -->
+  <section id="screen-room" class="screen hidden">
+    <div class="room-head">
+      <div class="room-code" id="roomCodeChip">
+        <span class="rc-label">房间</span>
+        <span class="rc-code" id="roomCode">-----</span>
+        <span class="rc-copy">复制</span>
+      </div>
+      <div class="room-actions">
+        <span id="roleBadge" class="role-badge">点菜者</span>
+        <button id="btnShare" class="mini-btn">分享</button>
+        <button id="btnLeave" class="mini-btn ghost">退出</button>
+      </div>
+    </div>
+
+    <!-- 今日菜单 -->
+    <div class="panel menu-panel">
+      <div class="panel-head">
+        <h2>📋 今日菜单 <span id="menuCount" class="count">0</span></h2>
+        <button id="btnClear" class="mini-btn ghost hidden">清空</button>
+      </div>
+      <div id="peerTyping" class="peer-typing hidden">对方正在点菜…</div>
+      <div id="menuList" class="menu-list"></div>
+      <div id="menuEmpty" class="empty">还没有菜，去下面挑几道吧 👇</div>
+    </div>
+
+    <!-- 菜品浏览/搜索 -->
+    <div class="panel browse-panel">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索菜品，如 红烧肉 / 川菜 / 辣" />
+      </div>
+      <div id="catChips" class="cat-chips"></div>
+      <div id="dishGrid" class="dish-grid"></div>
+      <div id="dishEmpty" class="empty hidden">没有找到相关菜品</div>
+    </div>
+  </section>
+
+  <!-- 菜谱详情弹层 -->
+  <div id="recipeModal" class="modal hidden">
+    <div class="modal-card recipe-card">
+      <button class="modal-close" data-close="recipeModal">✕</button>
+      <div id="recipeBody" class="recipe-body"></div>
+    </div>
+  </div>
+
+  <!-- 分享弹层 -->
+  <div id="shareModal" class="modal hidden">
+    <div class="modal-card share-card">
+      <button class="modal-close" data-close="shareModal">✕</button>
+      <h3>邀请做饭的人加入</h3>
+      <p class="share-sub">用微信/短信把链接或房间码发给对方，对方打开即可看到你点的菜。</p>
+      <div id="qrBox" class="qr-box"></div>
+      <div class="share-url" id="shareUrl"></div>
+      <div class="share-btns">
+        <button id="btnCopyLink" class="btn-primary">复制链接</button>
+        <button id="btnWebShare" class="btn-secondary hidden">系统分享</button>
+        <button id="btnCopyCode" class="btn-secondary">复制房间码</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

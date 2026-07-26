@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="#fff7f2">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="今天吃什么"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#ff6b35"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="请输入服务器地址&#10;(部署后获得的链接，如 https://xxx.onrender.com)"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:textColor="#8a7f78"
+        android:layout_marginBottom="24dp" />
+
+    <EditText
+        android:id="@+id/urlInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="https://xxx.onrender.com"
+        android:inputType="textUri"
+        android:padding="14dp"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/goBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="进入"
+        android:textSize="16sp"
+        android:backgroundTint="#ff6b35"
+        android:textColor="#ffffff" />
+
+</LinearLayout>
