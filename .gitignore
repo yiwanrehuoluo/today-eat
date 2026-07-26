@@ -1,0 +1,6 @@
+node_modules/
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+data/rooms.json
+*.log
